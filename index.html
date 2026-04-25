@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="assets/images/bmi.jpg">
+    <title>Bintang Mebel Indo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#C5A065',
+                        'gold-light': '#D4AF37',
+                        'gold-dark': '#9B7A3D',
+                        cream: '#F1F1F1',
+                        'cream-dark': '#E8E0D0',
+                        baroque: '#1a1209',
+                        'baroque-mid': '#2c1f0e',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        body: ['Lora', 'Georgia', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --gold: #C5A065;
+            --gold-light: #D4AF37;
+            --cream: #F1F1F1;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #ffffff;
+            color: #1a1209;
+            font-family: 'Lora', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f9f6f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        /* ── Ornament divider ── */
+        .ornament {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 0.3em;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* ── Navbar ── */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 1.5rem 2rem;
+        }
+
+        #navbar.scrolled {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 30px rgba(197, 160, 101, 0.15);
+            backdrop-filter: blur(12px);
+        }
+
+        #navbar.scrolled .nav-link {
+            color: #2c1f0e !important;
+        }
+
+        #navbar.scrolled .logo-text {
+            color: #2c1f0e !important;
+        }
+
+        .nav-link {
+            position: relative;
+            color: #F1F1F1;
+            font-family: 'Lora', serif;
+            font-size: 0.82rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        /* ── Hero ── */
+        .hero-bg {
+            background-image: url('assets/images/32.png');
+            background-size: cover;
+            background-position: center 30%;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg,
+                    rgba(26, 18, 9, 0.72) 0%,
+                    rgba(26, 18, 9, 0.4) 50%,
+                    rgba(44, 31, 14, 0.65) 100%);
+        }
+
+        /* ── Gold CTA button ── */
+        .btn-gold {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Lora', serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            padding: 0.9rem 2.4rem;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s;
+            cursor: pointer;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: translateX(-101%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gold:hover {
+            color: #1a1209;
+        }
+
+        .btn-gold:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-gold span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-gold-solid {
+            display: inline-block;
+            background: var(--gold);
+            color: #1a1209;
+            font-family: 'Lora', serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            padding: 0.9rem 2.4rem;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s, color 0.4s;
+            cursor: pointer;
+        }
+
+        .btn-gold-solid:hover {
+            background: var(--gold-light);
+        }
+
+        /* ── Feature cards ── */
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.3rem;
+            position: relative;
+        }
+
+        .feature-icon::before,
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border: 1px solid var(--gold);
+        }
+
+        .feature-icon::before {
+            top: -4px;
+            left: -4px;
+        }
+
+        .feature-icon::after {
+            bottom: -4px;
+            right: -4px;
+        }
+
+        /* ── Gallery ── */
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 18, 9, 0);
+            transition: background 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            background: rgba(26, 18, 9, 0.45);
+        }
+
+        .gallery-label {
+            color: #F1F1F1;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 0.4s 0.1s;
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Gold line ── */
+        .gold-line {
+            width: 48px;
+            height: 1px;
+            background: var(--gold);
+            display: block;
+            margin: 1.2rem 0;
+        }
+
+        /* ── Signature ── */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        /* ── Fade-in on scroll ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.15s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.45s;
+        }
+
+        /* ── Section bg texture ── */
+        .ivory-bg {
+            background: #faf8f4;
+        }
+
+        .dark-bg {
+            background: #1a1209;
+        }
+
+        /* ── Mobile menu ── */
+        #mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            background: rgba(26, 18, 9, 0.98);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        #mobile-menu.open {
+            display: flex;
+        }
+
+        /* ── Corner ornaments ── */
+        .corner-frame {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-color: var(--gold);
+            border-style: solid;
+        }
+
+        .corner-tl {
+            top: 16px;
+            left: 16px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .corner-br {
+            bottom: 16px;
+            right: 16px;
+            border-width: 0 1px 1px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ════════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+    <nav id="navbar" class="flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="logo-text font-serif text-cream text-xl tracking-[0.2em] font-semibold"
+            style="color:#F1F1F1; transition:color 0.3s;">
+            BINTANG MEBEL INDO</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-10">
+            <a href="#collections" class="nav-link">Collections</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <!-- CTA + Hamburger -->
+        <div class="flex items-center gap-4">
+            <a href="#contact" class="hidden md:block btn-gold text-xs">
+                <span>Request Catalog</span>
+            </a>
+            <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Menu">
+                <span class="block w-6 h-px" style="background:var(--gold);"></span>
+                <span class="block w-6 h-px" style="background:var(--gold);"></span>
+                <span class="block w-4 h-px ml-auto" style="background:var(--gold);"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+        <button id="close-menu" class="absolute top-7 right-7" style="color:var(--gold); font-size:1.6rem;">✕</button>
+        <a href="#collections" class="mobile-nav font-serif text-2xl tracking-widest"
+            style="color:#F1F1F1;">Collections</a>
+        <a href="#about" class="mobile-nav font-serif text-2xl tracking-widest" style="color:#F1F1F1;">About</a>
+        <a href="#contact" class="mobile-nav font-serif text-2xl tracking-widest" style="color:#F1F1F1;">Contact</a>
+        <a href="#contact" class="btn-gold-solid text-sm mt-4">Request Catalog</a>
+    </div>
+
+
+    <!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+    <section class="hero-bg relative min-h-screen flex items-center">
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <!-- Corner ornaments -->
+        <div class="corner-frame corner-tl hidden md:block" style="top:80px;"></div>
+        <div class="corner-frame corner-br hidden md:block"></div>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12 py-32">
+            <div class="max-w-2xl">
+                <p class="ornament text-xs tracking-[0.35em] mb-8"
+                    style="color:var(--gold);justify-content:flex-start;">
+                    <span style="flex:0">EST. 2007</span>
+                </p>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-none text-white mb-6 reveal"
+                    style="text-shadow:0 4px 40px rgba(0,0,0,0.5);">
+                    The Art of<br /><em style="color:var(--gold);">Luxury Living</em>
+                </h1>
+                <p class="font-body text-base md:text-lg mb-10 reveal reveal-delay-1"
+                    style="color:#d9cfc0; line-height:1.9; max-width:460px;">
+                    Timeless Baroque Inspired Masterpieces for Discerning Homes. Each piece is a testament to centuries
+                    of
+                    craftsmanship.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 reveal reveal-delay-2">
+                    <a href="#collections" class="btn-gold">
+                        <span>Explore Collection</span>
+                    </a>
+                    <a href="#about" class="btn-gold" style="border-color:rgba(241,241,241,0.35); color:#F1F1F1;">
+                        <span>Our Heritage</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+            style="color:rgba(241,241,241,0.5); font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase;">
+            <span>Scroll</span>
+            <div style="width:1px; height:40px; background:linear-gradient(to bottom, var(--gold), transparent);"></div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+     PHILOSOPHY / FEATURES
+════════════════════════════════════ -->
+    <section class="ivory-bg py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="text-center mb-16 reveal">
+                <p class="text-xs tracking-[0.35em] mb-4 uppercase" style="color:var(--gold);">Our Philosophy</p>
+                <h2 class="font-serif text-3xl md:text-5xl mb-5 text-baroque">Where History Meets Artistry</h2>
+                <span class="gold-line mx-auto"></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Feature 1 -->
+                <div class="text-center reveal">
+                    <div class="feature-icon mx-auto mb-6">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.4">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-baroque">Handcrafted Perfection</h3>
+                    <p class="text-sm leading-7" style="color:#6b5c44;">Every curve and gilded detail is shaped by
+                        master artisans who carry on generations of Baroque tradition.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="text-center reveal reveal-delay-1">
+                    <div class="feature-icon mx-auto mb-6">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.4">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 8v4l3 3" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-baroque">Authentic Materials</h3>
+                    <p class="text-sm leading-7" style="color:#6b5c44;">Solid Mahogany Wood, genuine gold leaf, and
+                        hand-embroidered fabric sourced from the finest ateliers in Europe.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="text-center reveal reveal-delay-2">
+                    <div class="feature-icon mx-auto mb-6">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.4">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                            <polyline points="9,22 9,12 15,12 15,22" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-baroque">Historical Elegance</h3>
+                    <p class="text-sm leading-7" style="color:#6b5c44;">Faithful to the opulence of 17th-century
+                        European courts — designed for contemporary interiors that demand a legacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+     GALLERY
+════════════════════════════════════ -->
+    <section id="collections" class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="text-center mb-14 reveal">
+                <p class="text-xs tracking-[0.35em] mb-4 uppercase" style="color:var(--gold);">Signature Pieces</p>
+                <h2 class="font-serif text-3xl md:text-5xl text-baroque">The Collection</h2>
+                <span class="gold-line mx-auto mt-4"></span>
+            </div>
+
+            <!-- Asymmetric Masonry-style Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+
+                <!-- Large left -->
+                <div class="gallery-item col-span-2 md:col-span-1 row-span-2 reveal" style="height:420px;">
+                    <img src="assets/images/15.png" alt="Baroque Inspired Furniture Sofa Chair" loading="lazy" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-label">
+                            <p class="font-serif text-lg" style="color:#F1F1F1;">New Barcelona</p>
+                            <p class="text-xs tracking-widest" style="color:var(--gold);">Baroque Inspired Sofa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top right 1 -->
+                <div class="gallery-item reveal reveal-delay-1" style="height:204px;">
+                    <img src="assets/images/1.png" alt="Baroque Inspired Furniture Sofa Set Chair" loading="lazy" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-label">
+                            <p class="font-serif text-base" style="color:#F1F1F1;">Rose</p>
+                            <p class="text-xs tracking-widest" style="color:var(--gold);">Sofa Set</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top right 2 -->
+                <div class="gallery-item reveal reveal-delay-2" style="height:204px;">
+                    <img src="assets/images/32.png" alt="Baroque Inspired Furniture Dining Set" loading="lazy" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-label">
+                            <p class="font-serif text-base" style="color:#F1F1F1;">Minerva</p>
+                            <p class="text-xs tracking-widest" style="color:var(--gold);">Dining Set</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom right 1 -->
+                <div class="gallery-item reveal reveal-delay-1" style="height:204px;">
+                    <img src="assets/images/21.png" alt="Baroque Inspired Furniture Dining Set" loading="lazy" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-label">
+                            <p class="font-serif text-base" style="color:#F1F1F1;">Minerva</p>
+                            <p class="text-xs tracking-widest" style="color:var(--gold);">Dining Set</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom right 2 -->
+                <div class="gallery-item reveal reveal-delay-2" style="height:204px;">
+                    <img src="assets/images/46.png" alt="Baroque Inspired Furniture Bed" loading="lazy" />
+                    <div class="gallery-overlay">
+                        <div class="gallery-label">
+                            <p class="font-serif text-base" style="color:#F1F1F1;">Olympia</p>
+                            <p class="text-xs tracking-widest" style="color:var(--gold);">King's Bed Frame</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="#contact" class="btn-gold inline-block"><span>View Full Catalog</span></a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+     PULL QUOTE
+════════════════════════════════════ -->
+    <section class="dark-bg py-20 px-6">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <span
+                style="color:var(--gold); font-size:3.5rem; font-family:'Playfair Display',serif; line-height:1;">"</span>
+            <p class="font-serif text-xl md:text-3xl italic leading-relaxed" style="color:#F1F1F1; margin-top:-1rem;">
+                A home is not a room of furniture — it is a stage upon which history is made.
+            </p>
+            <span class="gold-line mx-auto mt-6 mb-4">"</span>
+            <p class="text-xs tracking-[0.35em] uppercase" style="color:var(--gold);"></p>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+     ABOUT / SIGNATURE SECTION
+════════════════════════════════════ -->
+    <section id="about" class="ivory-bg py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                <!-- Image side -->
+                <div class="relative reveal">
+                    <div
+                        style="border:1px solid var(--gold); position:absolute; top:-16px; left:-16px; right:16px; bottom:16px; pointer-events:none;">
+                    </div>
+                    <img src="assets/images/58.png" alt="Baroque artisan carving detail" class="w-full object-cover"
+                        style="height:520px; filter:sepia(0.1) contrast(1.04);" loading="lazy" />
+                </div>
+
+                <!-- Text side -->
+                <div class="reveal reveal-delay-1">
+                    <p class="text-xs tracking-[0.35em] uppercase mb-5" style="color:var(--gold);">The Baroque Inspired
+                        Legacy
+                    </p>
+                    <h2 class="font-serif text-3xl md:text-5xl text-baroque mb-6 leading-tight">
+                        Two Centuries of<br /><em>Golden Tradition</em>
+                    </h2>
+                    <span class="gold-line"></span>
+                    <p class="text-sm leading-8 mb-5" style="color:#5a4930;">
+                        Founded in 2007 in Jepara, Indonesia, Bintang Mebel Indonesia was born from the inspiration of
+                        the royal commissions of Baroque Furniture
+                        Our ateliers have since passed from master to apprentice across eight generations — each
+                        inheriting not only
+                        the skill of the chisel and the brush, but the spirit of an era that believed beauty was a moral
+                        obligation.
+                    </p>
+                    <p class="text-sm leading-8 mb-10" style="color:#5a4930;">
+                        Today, every piece leaves our workshop bearing the same gold-leaf seal pressed since 2007, a
+                        promise that
+                        what enters your home is not merely furniture — it is a fragment of European history.
+                    </p>
+
+                    <!-- Signature -->
+                    <div style="border-top:1px solid rgba(197,160,101,0.3); padding-top:1.5rem;">
+                        <p class="signature">Arif Harsono</p>
+                        <p class="text-xs tracking-[0.25em] uppercase mt-1" style="color:var(--gold);">Maître Ébéniste ·
+                            Founder</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+     STATS BAND
+════════════════════════════════════ -->
+    <section style="background:var(--gold);" class="py-14 px-6">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal">
+                <p class="font-serif text-4xl font-bold text-white">20+</p>
+                <p class="text-xs tracking-widest uppercase mt-1 text-baroque" style="opacity:0.75;">Years of Craft</p>
+            </div>
+            <div class="reveal reveal-delay-1">
+                <p class="font-serif text-4xl font-bold text-white">20</p>
+                <p class="text-xs tracking-widest uppercase mt-1 text-baroque" style="opacity:0.75;">Master Artisans</p>
+            </div>
+            <div class="reveal reveal-delay-2">
+                <p class="font-serif text-4xl font-bold text-white">6,200+</p>
+                <p class="text-xs tracking-widest uppercase mt-1 text-baroque" style="opacity:0.75;">Pieces Created</p>
+            </div>
+            <div class="reveal reveal-delay-3">
+                <p class="font-serif text-4xl font-bold text-white">12</p>
+                <p class="text-xs tracking-widest uppercase mt-1 text-baroque" style="opacity:0.75;">Countries</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+     CONTACT / CTA
+════════════════════════════════════ -->
+    <section id="contact" class="dark-bg py-24 px-6">
+        <div class="max-w-2xl mx-auto text-center reveal">
+            <p class="text-xs tracking-[0.35em] uppercase mb-5" style="color:var(--gold);">Commission Your Legacy</p>
+            <h2 class="font-serif text-3xl md:text-5xl mb-6" style="color:#F1F1F1;">
+                Begin Your<br /><em style="color:var(--gold);">Royal Commission</em>
+            </h2>
+            <span class="gold-line mx-auto mb-8"></span>
+            <p class="text-sm leading-8 mb-10"
+                style="color:#b5a58a; max-width:420px; margin-left:auto; margin-right:auto;">
+                Each Bintang Mebel creation is made exclusively to order. Request your private catalog or speak with one
+                of our ateliers.
+            </p>
+
+            <form class="flex flex-col gap-4 max-w-md mx-auto text-left" onsubmit="handleForm(event)">
+                <input type="text" placeholder="Your Name"
+                    class="w-full bg-transparent border-b py-3 px-1 text-sm outline-none transition-colors"
+                    style="border-color:rgba(197,160,101,0.35); color:#F1F1F1;"
+                    onfocus="this.style.borderColor='var(--gold)'"
+                    onblur="this.style.borderColor='rgba(197,160,101,0.35)'" />
+                <input type="email" placeholder="Your Email"
+                    class="w-full bg-transparent border-b py-3 px-1 text-sm outline-none transition-colors"
+                    style="border-color:rgba(197,160,101,0.35); color:#F1F1F1;"
+                    onfocus="this.style.borderColor='var(--gold)'"
+                    onblur="this.style.borderColor='rgba(197,160,101,0.35)'" />
+                <textarea placeholder="Tell us about your vision..." rows="3"
+                    class="w-full bg-transparent border-b py-3 px-1 text-sm outline-none resize-none transition-colors mt-2"
+                    style="border-color:rgba(197,160,101,0.35); color:#F1F1F1;"
+                    onfocus="this.style.borderColor='var(--gold)'"
+                    onblur="this.style.borderColor='rgba(197,160,101,0.35)'"></textarea>
+                <button type="submit" class="btn-gold-solid mt-4 self-center text-sm px-12">
+                    Send Inquiry
+                </button>
+            </form>
+
+            <div id="form-success" class="hidden mt-6 font-serif italic text-base" style="color:var(--gold);">
+                ✦ Merci — we will be in touch within 24 hours.
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+    <footer style="background:#0f0b05;" class="py-12 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+                <!-- Logo -->
+                <a href="#" class="font-serif text-xl tracking-[0.25em]" style="color:#F1F1F1;">
+                    BINTANG <span style="color:var(--gold);">MEBEL</span>
+                </a>
+
+                <!-- Social Icons -->
+                <div class="flex items-center justify-center gap-6">
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/bintangmebel/" aria-label="Instagram"
+                        style="color:rgba(197,160,101,0.6);" class="hover:text-gold transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4.5" />
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                        </svg>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/profile.php?id=61570552251306" aria-label="Facebook"
+                        style="color:rgba(197,160,101,0.6);" class="hover:text-gold transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                    </a>
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/6285190003915" aria-label="WhatsApp" style="color:rgba(197,160,101,0.6);"
+                        class="hover:text-gold transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path
+                                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                    </a>
+                    <!-- Email -->
+                    <a href="mailto:bintangmebelid@gmail.com" aria-label="Email" style="color:rgba(197,160,101,0.6);"
+                        class="hover:text-gold transition-colors">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="M2 6l10 8 10-8" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Copyright -->
+                <p class="text-xs tracking-widest" style="color:rgba(197,160,101,0.45);">
+                    © 2020 BINTANG MEBEL. All rights reserved.
+                </p>
+            </div>
+
+            <!-- Bottom ornament -->
+            <div class="ornament mt-10" style="color:rgba(197,160,101,0.25); font-size:0.65rem; letter-spacing:0.4em;">
+                ✦ INDONESIA · MALAYSIA · THAILAND · SINGAPORE ✦
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+    <script>
+        // ── Navbar scroll ──
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // ── Mobile menu ──
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('open');
+        });
+        document.getElementById('close-menu').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.remove('open');
+        });
+        document.querySelectorAll('.mobile-nav').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.remove('open');
+            });
+        });
+
+        // ── Reveal on scroll ──
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ── Form handler ──
+        function handleForm(e) {
+            e.preventDefault();
+
+            // Ambil data dari input
+            const nama = document.querySelector('input[placeholder="Your Name"]').value;
+            const email = document.querySelector('input[placeholder="Your Email"]').value;
+            const pesan = document.querySelector('textarea').value;
+
+            // Nomor WA Anda (awali dengan 62)
+            const noWA = "628123456789";
+
+            // Buat template pesan
+            const text = `Halo Bintang Mebel, saya ${nama} (${email}). Ingin tanya: ${pesan}`;
+
+            // Redirect ke WA
+            const url = `https://wa.me/${6281215204463}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        // ── Smooth anchor scroll (offset for fixed navbar) ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
